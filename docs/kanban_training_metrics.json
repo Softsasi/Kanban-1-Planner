@@ -1,0 +1,613 @@
+{
+  "experiment_name": "Softsasi Kanban-1-Planner (Qwen3-14B QLoRA)",
+  "job_id": "job_20261129_222603_d154cb08",
+  "start_request_id": "58bcc642-ad46-4a0b-9f86-398a1edc85bf",
+  "project_name": "softsasi-kanban-qwen3-14b",
+  "base_model": "unsloth/Qwen3-14B-unsloth-bnb-4bit",
+  "method": "QLoRA (4-bit NF4, FSDP2 sharded across 2 GPUs)",
+  "status": "completed",
+  "started_at": "2026-11-29T22:26:04.046467+00:00",
+  "ended_at": "2026-11-30T01:21:29.491579+00:00",
+  "duration_seconds": 10396.475435495377,
+  "duration_human": "2h 53m 5s",
+  "total_steps": 60,
+  "final_step": 60,
+  "final_epoch": 1.72,
+  "total_tokens_processed": 3623968,
+  "output_dir": "/root/.unsloth/studio/outputs/unsloth_Qwen3-14B-unsloth-bnb-4bit__project-softsasi-kanban-qwen3-14b_1795991166",
+  "parallel": {
+    "requested_mode": "auto",
+    "mode": "fsdp2",
+    "world_size": 2,
+    "gpu_ids": [
+      0,
+      1
+    ],
+    "spec": "dp=2,fsdp=1",
+    "launcher": "multi_process",
+    "distributed_backend": "nccl",
+    "reason": "The model needs about 14.5 GB, more than any one GPU has room for; sharded over 2 GPUs it needs about 8.2 GB each (FSDP2).",
+    "env": {
+      "UNSLOTH_FSDP2_LAYOUT": "sharded"
+    }
+  },
+  "memory_telemetry": {
+    "hardware": "2x NVIDIA Tesla T4 (15 GiB VRAM each, Kaggle runtime)",
+    "gpu_peak_allocated_bytes": 11651824640,
+    "gpu_peak_allocated_gib": 10.852,
+    "gpu_peak_reserved_bytes": 11660165120,
+    "gpu_peak_reserved_gib": 10.859,
+    "host_peak_rss_bytes": 13458132992,
+    "host_peak_rss_gib": 12.534,
+    "prior_failed_27b_oom": {
+      "model": "unsloth/Qwen3.8-27B-unsloth-bnb-4bit",
+      "error": "CUDA out of memory on Rank 1 (14.42 GiB allocated / 14.56 GiB total; failed to allocate 208.00 MiB with 140.75 MiB free)",
+      "config_file": "softsasi_kanban_qwen3.8_27b_config.yaml"
+    }
+  },
+  "dataset_summary": {
+    "huggingface_repo": "Softsasi/Kanban-1-Planner-Dataset",
+    "kaggle_dataset_slug": "shakilanowersamrat/kanban-1-planner-dataset-structured-json-and-edits",
+    "train_file": "softsasi_kanban_train.jsonl",
+    "train_rows": 1000,
+    "train_unique_task_titles": 1034,
+    "train_avg_tokens_est": 2193,
+    "train_size_bytes": 8868751,
+    "eval_file": "softsasi_kanban_eval.jsonl",
+    "eval_rows": 80,
+    "eval_unique_task_titles": 125,
+    "eval_avg_tokens_est": 2216,
+    "eval_size_bytes": 713158,
+    "eval_held_out_domains": [
+      "cybersecurity",
+      "logistics_ops"
+    ]
+  },
+  "config_yaml": "training:\n  max_seq_length: 4096\n  num_epochs: 0\n  learning_rate: 0.00015\n  embedding_learning_rate: null\n  batch_size: 1\n  gradient_accumulation_steps: 8\n  warmup_steps: 6\n  max_steps: 60\n  save_steps: 30\n  eval_steps: 30\n  early_stopping_patience: 0\n  weight_decay: 0.001\n  random_seed: 3407\n  packing: true\n  train_on_completions: true\n  gradient_checkpointing: unsloth\n  offload_layers: 0\n  offload_vram_gb: null\n  offload_vram_gb_per_device: {}\n  prefetch_depth: 2\n  optim: adamw_8bit\n  lr_scheduler_type: linear\n  vision_image_size: null\nlora:\n  lora_r: 32\n  lora_alpha: 32\n  lora_dropout: 0\n  target_modules:\n    - q_proj\n    - k_proj\n    - v_proj\n    - o_proj\n    - gate_proj\n    - up_proj\n    - down_proj\n  use_rslora: false\n  use_loftq: false\n  use_dora: false\n  finetune_vision_layers: false\n  finetune_language_layers: true\n  finetune_attention_modules: true\n  finetune_mlp_modules: true\nlogging:\n  enable_wandb: false\n  wandb_project: llm-finetuning\n  enable_tensorboard: false\n  tensorboard_dir: runs\n  log_frequency: 10\n",
+  "prior_27b_oom_config_yaml": "training:\n  max_seq_length: 4096\n  num_epochs: 0\n  learning_rate: 0.0001\n  embedding_learning_rate: null\n  batch_size: 1\n  gradient_accumulation_steps: 8\n  warmup_steps: 6\n  max_steps: 60\n  save_steps: 30\n  eval_steps: 30\n  early_stopping_patience: 0\n  weight_decay: 0.001\n  random_seed: 3407\n  packing: true\n  train_on_completions: true\n  gradient_checkpointing: unsloth\n  offload_layers: 0\n  offload_vram_gb: null\n  offload_vram_gb_per_device: {}\n  prefetch_depth: 2\n  optim: adamw_8bit\n  lr_scheduler_type: linear\n  vision_image_size: null\nlora:\n  lora_r: 16\n  lora_alpha: 16\n  lora_dropout: 0\n  target_modules:\n    - q_proj\n    - k_proj\n    - v_proj\n    - o_proj\n    - gate_proj\n    - up_proj\n    - down_proj\n  use_rslora: false\n  use_loftq: false\n  use_dora: false\n  finetune_vision_layers: false\n  finetune_language_layers: true\n  finetune_attention_modules: true\n  finetune_mlp_modules: true\nlogging:\n  enable_wandb: false\n  wandb_project: llm-finetuning\n  enable_tensorboard: false\n  tensorboard_dir: runs\n  log_frequency: 10\n",
+  "summary_statistics": {
+    "loss_step_1": 0.39344584941864014,
+    "loss_peak": 0.48774516582489014,
+    "loss_peak_step": 2,
+    "loss_step_30": 0.14666344225406647,
+    "loss_min": 0.026285137981176376,
+    "loss_min_step": 59,
+    "loss_final_step_60": 0.03136766329407692,
+    "loss_reduction_pct_step1_to_step60": 92.03,
+    "eval_loss": {
+      "30": 0.17946,
+      "60": 0.2255
+    },
+    "best_eval_checkpoint": "checkpoint-30",
+    "grad_norm_initial": 0.11181,
+    "grad_norm_max": 0.12289,
+    "grad_norm_max_step": 2,
+    "grad_norm_min": 0.03736,
+    "grad_norm_min_step": 7,
+    "grad_norm_final_step_60": 0.04691,
+    "lr_peak": 0.00015,
+    "lr_peak_step": 7,
+    "lr_final_step_60": 2.7777777777777775e-06
+  },
+  "data_provenance_notes": {
+    "steps_and_loss_history": "Exact IEEE-754 floats from Unsloth Studio /api/train/metrics and /api/train/status",
+    "lr_history": "Steps 1-38 and 60 are exact floats from /api/train/metrics and /api/train/status; Steps 39-59 are 4-sig-fig UI chart tooltip values verified within 4e-9 against exact linear schedule",
+    "grad_norm": "5-decimal UI Recharts tooltip values from Current Run Gradient Norm chart",
+    "eval_loss": "Step 30 (0.17946) and Step 60 (0.2255) captured from Studio Eval Loss chart / UI"
+  },
+  "step_metrics": [
+    {
+      "step": 1,
+      "loss": 0.39344584941864014,
+      "learning_rate": 0.0,
+      "grad_norm": 0.11181,
+      "eval_loss": null
+    },
+    {
+      "step": 2,
+      "loss": 0.48774516582489014,
+      "learning_rate": 2.5e-05,
+      "grad_norm": 0.12289,
+      "eval_loss": null
+    },
+    {
+      "step": 3,
+      "loss": 0.3480643332004547,
+      "learning_rate": 5e-05,
+      "grad_norm": 0.08562,
+      "eval_loss": null
+    },
+    {
+      "step": 4,
+      "loss": 0.35275113582611084,
+      "learning_rate": 7.5e-05,
+      "grad_norm": 0.0883,
+      "eval_loss": null
+    },
+    {
+      "step": 5,
+      "loss": 0.3580629825592041,
+      "learning_rate": 0.0001,
+      "grad_norm": 0.06845,
+      "eval_loss": null
+    },
+    {
+      "step": 6,
+      "loss": 0.387265682220459,
+      "learning_rate": 0.000125,
+      "grad_norm": 0.05583,
+      "eval_loss": null
+    },
+    {
+      "step": 7,
+      "loss": 0.25471460819244385,
+      "learning_rate": 0.00015,
+      "grad_norm": 0.03736,
+      "eval_loss": null
+    },
+    {
+      "step": 8,
+      "loss": 0.37578290700912476,
+      "learning_rate": 0.00014722222222222223,
+      "grad_norm": 0.0606,
+      "eval_loss": null
+    },
+    {
+      "step": 9,
+      "loss": 0.32580626010894775,
+      "learning_rate": 0.0001444444444444444,
+      "grad_norm": 0.0489,
+      "eval_loss": null
+    },
+    {
+      "step": 10,
+      "loss": 0.3577440083026886,
+      "learning_rate": 0.00014166666666666665,
+      "grad_norm": 0.05745,
+      "eval_loss": null
+    },
+    {
+      "step": 11,
+      "loss": 0.3241499662399292,
+      "learning_rate": 0.0001388888888888889,
+      "grad_norm": 0.06072,
+      "eval_loss": null
+    },
+    {
+      "step": 12,
+      "loss": 0.28855791687965393,
+      "learning_rate": 0.0001361111111111111,
+      "grad_norm": 0.05966,
+      "eval_loss": null
+    },
+    {
+      "step": 13,
+      "loss": 0.25186842679977417,
+      "learning_rate": 0.0001333333333333333,
+      "grad_norm": 0.0524,
+      "eval_loss": null
+    },
+    {
+      "step": 14,
+      "loss": 0.29747241735458374,
+      "learning_rate": 0.00013055555555555555,
+      "grad_norm": 0.06909,
+      "eval_loss": null
+    },
+    {
+      "step": 15,
+      "loss": 0.2557811737060547,
+      "learning_rate": 0.00012777777777777776,
+      "grad_norm": 0.06259,
+      "eval_loss": null
+    },
+    {
+      "step": 16,
+      "loss": 0.2707705795764923,
+      "learning_rate": 0.000125,
+      "grad_norm": 0.06378,
+      "eval_loss": null
+    },
+    {
+      "step": 17,
+      "loss": 0.2179723083972931,
+      "learning_rate": 0.00012222222222222221,
+      "grad_norm": 0.06743,
+      "eval_loss": null
+    },
+    {
+      "step": 18,
+      "loss": 0.2182067632675171,
+      "learning_rate": 0.00011944444444444443,
+      "grad_norm": 0.0721,
+      "eval_loss": null
+    },
+    {
+      "step": 19,
+      "loss": 0.17984437942504883,
+      "learning_rate": 0.00011666666666666665,
+      "grad_norm": 0.062,
+      "eval_loss": null
+    },
+    {
+      "step": 20,
+      "loss": 0.1837725043296814,
+      "learning_rate": 0.00011388888888888889,
+      "grad_norm": 0.06745,
+      "eval_loss": null
+    },
+    {
+      "step": 21,
+      "loss": 0.13828836381435394,
+      "learning_rate": 0.00011111111111111109,
+      "grad_norm": 0.0643,
+      "eval_loss": null
+    },
+    {
+      "step": 22,
+      "loss": 0.1479910910129547,
+      "learning_rate": 0.00010833333333333333,
+      "grad_norm": 0.05299,
+      "eval_loss": null
+    },
+    {
+      "step": 23,
+      "loss": 0.168357253074646,
+      "learning_rate": 0.00010555555555555555,
+      "grad_norm": 0.06775,
+      "eval_loss": null
+    },
+    {
+      "step": 24,
+      "loss": 0.1475076526403427,
+      "learning_rate": 0.00010277777777777778,
+      "grad_norm": 0.0562,
+      "eval_loss": null
+    },
+    {
+      "step": 25,
+      "loss": 0.12831205129623413,
+      "learning_rate": 9.999999999999999e-05,
+      "grad_norm": 0.05959,
+      "eval_loss": null
+    },
+    {
+      "step": 26,
+      "loss": 0.10925742238759995,
+      "learning_rate": 9.722222222222222e-05,
+      "grad_norm": 0.05436,
+      "eval_loss": null
+    },
+    {
+      "step": 27,
+      "loss": 0.15676091611385345,
+      "learning_rate": 9.444444444444444e-05,
+      "grad_norm": 0.06198,
+      "eval_loss": null
+    },
+    {
+      "step": 28,
+      "loss": 0.14918425679206848,
+      "learning_rate": 9.166666666666667e-05,
+      "grad_norm": 0.06438,
+      "eval_loss": null
+    },
+    {
+      "step": 29,
+      "loss": 0.12259168177843094,
+      "learning_rate": 8.888888888888888e-05,
+      "grad_norm": 0.06121,
+      "eval_loss": null
+    },
+    {
+      "step": 30,
+      "loss": 0.14666344225406647,
+      "learning_rate": 8.61111111111111e-05,
+      "grad_norm": 0.07826,
+      "eval_loss": 0.17946
+    },
+    {
+      "step": 31,
+      "loss": 0.11802004277706146,
+      "learning_rate": 8.333333333333333e-05,
+      "grad_norm": 0.06598,
+      "eval_loss": null
+    },
+    {
+      "step": 32,
+      "loss": 0.1299903690814972,
+      "learning_rate": 8.055555555555556e-05,
+      "grad_norm": 0.07796,
+      "eval_loss": null
+    },
+    {
+      "step": 33,
+      "loss": 0.10861434042453766,
+      "learning_rate": 7.777777777777777e-05,
+      "grad_norm": 0.07723,
+      "eval_loss": null
+    },
+    {
+      "step": 34,
+      "loss": 0.1117953360080719,
+      "learning_rate": 7.5e-05,
+      "grad_norm": 0.07315,
+      "eval_loss": null
+    },
+    {
+      "step": 35,
+      "loss": 0.08246144652366638,
+      "learning_rate": 7.22222222222222e-05,
+      "grad_norm": 0.06915,
+      "eval_loss": null
+    },
+    {
+      "step": 36,
+      "loss": 0.0780489519238472,
+      "learning_rate": 6.944444444444444e-05,
+      "grad_norm": 0.06751,
+      "eval_loss": null
+    },
+    {
+      "step": 37,
+      "loss": 0.08105316758155823,
+      "learning_rate": 6.666666666666666e-05,
+      "grad_norm": 0.08261,
+      "eval_loss": null
+    },
+    {
+      "step": 38,
+      "loss": 0.06534197181463242,
+      "learning_rate": 6.388888888888888e-05,
+      "grad_norm": 0.06137,
+      "eval_loss": null
+    },
+    {
+      "step": 39,
+      "loss": 0.07759804278612137,
+      "learning_rate": 6.111e-05,
+      "grad_norm": 0.06755,
+      "eval_loss": null
+    },
+    {
+      "step": 40,
+      "loss": 0.05312564596533775,
+      "learning_rate": 5.833e-05,
+      "grad_norm": 0.05906,
+      "eval_loss": null
+    },
+    {
+      "step": 41,
+      "loss": 0.07391776144504547,
+      "learning_rate": 5.556e-05,
+      "grad_norm": 0.0763,
+      "eval_loss": null
+    },
+    {
+      "step": 42,
+      "loss": 0.05076948553323746,
+      "learning_rate": 5.278e-05,
+      "grad_norm": 0.06082,
+      "eval_loss": null
+    },
+    {
+      "step": 43,
+      "loss": 0.049222953617572784,
+      "learning_rate": 5e-05,
+      "grad_norm": 0.05044,
+      "eval_loss": null
+    },
+    {
+      "step": 44,
+      "loss": 0.04451262205839157,
+      "learning_rate": 4.722e-05,
+      "grad_norm": 0.06828,
+      "eval_loss": null
+    },
+    {
+      "step": 45,
+      "loss": 0.05367541313171387,
+      "learning_rate": 4.444e-05,
+      "grad_norm": 0.06809,
+      "eval_loss": null
+    },
+    {
+      "step": 46,
+      "loss": 0.04458671435713768,
+      "learning_rate": 4.167e-05,
+      "grad_norm": 0.06361,
+      "eval_loss": null
+    },
+    {
+      "step": 47,
+      "loss": 0.035156894475221634,
+      "learning_rate": 3.889e-05,
+      "grad_norm": 0.05702,
+      "eval_loss": null
+    },
+    {
+      "step": 48,
+      "loss": 0.038300275802612305,
+      "learning_rate": 3.611e-05,
+      "grad_norm": 0.05506,
+      "eval_loss": null
+    },
+    {
+      "step": 49,
+      "loss": 0.04841197282075882,
+      "learning_rate": 3.333e-05,
+      "grad_norm": 0.06373,
+      "eval_loss": null
+    },
+    {
+      "step": 50,
+      "loss": 0.036334045231342316,
+      "learning_rate": 3.056e-05,
+      "grad_norm": 0.05323,
+      "eval_loss": null
+    },
+    {
+      "step": 51,
+      "loss": 0.0644429475069046,
+      "learning_rate": 2.778e-05,
+      "grad_norm": 0.07447,
+      "eval_loss": null
+    },
+    {
+      "step": 52,
+      "loss": 0.06183367222547531,
+      "learning_rate": 2.5e-05,
+      "grad_norm": 0.08665,
+      "eval_loss": null
+    },
+    {
+      "step": 53,
+      "loss": 0.03986268490552902,
+      "learning_rate": 2.222e-05,
+      "grad_norm": 0.05319,
+      "eval_loss": null
+    },
+    {
+      "step": 54,
+      "loss": 0.04330691695213318,
+      "learning_rate": 1.944e-05,
+      "grad_norm": 0.06525,
+      "eval_loss": null
+    },
+    {
+      "step": 55,
+      "loss": 0.029324885457754135,
+      "learning_rate": 1.667e-05,
+      "grad_norm": 0.04528,
+      "eval_loss": null
+    },
+    {
+      "step": 56,
+      "loss": 0.0507301427423954,
+      "learning_rate": 1.389e-05,
+      "grad_norm": 0.05731,
+      "eval_loss": null
+    },
+    {
+      "step": 57,
+      "loss": 0.028059717267751694,
+      "learning_rate": 1.111e-05,
+      "grad_norm": 0.04558,
+      "eval_loss": null
+    },
+    {
+      "step": 58,
+      "loss": 0.033742621541023254,
+      "learning_rate": 8.333e-06,
+      "grad_norm": 0.0444,
+      "eval_loss": null
+    },
+    {
+      "step": 59,
+      "loss": 0.026285137981176376,
+      "learning_rate": 5.556e-06,
+      "grad_norm": 0.04366,
+      "eval_loss": null
+    },
+    {
+      "step": 60,
+      "loss": 0.03136766329407692,
+      "learning_rate": 2.7777777777777775e-06,
+      "grad_norm": 0.04691,
+      "eval_loss": 0.2255
+    }
+  ],
+  "huggingface_model_repo": "Softsasi/Kanban-1-Planner",
+  "huggingface_model_url": "https://huggingface.co/Softsasi/Kanban-1-Planner",
+  "inference_ablations": {
+    "test_prompt": "Create a Softsasi Kanban board named 'Horizon Telemetry — Sprint 4' with 3 columns (Backlog, In Progress, Released) and 3 actionable tasks with priority labels, grouped checklists, and ISO due dates starting 2027-03-01.",
+    "settings": {
+      "temperature": 0.15,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "thinking": false,
+      "max_seq_length": 4096
+    },
+    "runs": [
+      {
+        "model": "Base unsloth/Qwen3-14B-unsloth-bnb-4bit",
+        "system_prompt": "short_260_char",
+        "tok_per_sec": 10.7,
+        "chars": 2575,
+        "json_parse": true,
+        "softsasi_hex_palette": false,
+        "softsasi_labels_vocab": false,
+        "order_1000_spacing": false,
+        "grouped_checklists": true,
+        "domain_grounded_tasks": true
+      },
+      {
+        "model": "Fine-tuned Step 60",
+        "system_prompt": "short_260_char",
+        "tok_per_sec": 10.22,
+        "prompt_tok_per_sec": 539.17,
+        "prompt_tokens": 1177,
+        "completion_tokens": 837,
+        "decode_ms": 81922,
+        "chars": 2238,
+        "json_parse": true,
+        "softsasi_hex_palette": false,
+        "softsasi_labels_vocab": false,
+        "order_1000_spacing": false,
+        "grouped_checklists": true,
+        "domain_grounded_tasks": false
+      },
+      {
+        "model": "Fine-tuned Step 60",
+        "system_prompt": "exact_1314_char_training_prompt",
+        "tok_per_sec": 10.02,
+        "prompt_tok_per_sec": 599.94,
+        "prompt_tokens": 1480,
+        "completion_tokens": 905,
+        "decode_ms": 90287,
+        "total_duration_ms": 92784,
+        "chars": 2595,
+        "json_parse": true,
+        "softsasi_hex_palette": true,
+        "softsasi_labels_vocab": true,
+        "order_1000_spacing": true,
+        "grouped_checklists": true,
+        "domain_grounded_tasks": false
+      },
+      {
+        "model": "checkpoint-30 (eval_loss=0.17946)",
+        "system_prompt": "exact_1314_char_training_prompt",
+        "tok_per_sec": 9.88,
+        "prompt_tok_per_sec": 368.49,
+        "prompt_tokens": 1480,
+        "completion_tokens": 955,
+        "decode_ms": 96625,
+        "total_duration_ms": 101713,
+        "chars": 2869,
+        "json_parse": true,
+        "softsasi_hex_palette": true,
+        "softsasi_labels_vocab": true,
+        "order_1000_spacing": true,
+        "grouped_checklists": true,
+        "domain_grounded_tasks": false
+      }
+    ]
+  },
+  "published_urls": {
+    "huggingface_model": "https://huggingface.co/Softsasi/Kanban-1-Planner",
+    "huggingface_dataset": "https://huggingface.co/datasets/Softsasi/Kanban-1-Planner-Dataset",
+    "huggingface_collection": "https://huggingface.co/collections/Softsasi/softsasi-enterprise-ai-suite",
+    "kaggle_dataset": "https://www.kaggle.com/datasets/shakilanowersamrat/kanban-1-planner-dataset-structured-json-and-edits",
+    "kaggle_dataset_usability": "10.00 / 10",
+    "kaggle_model": "https://www.kaggle.com/models/shakilanowersamrat/kanban-1-planner",
+    "kaggle_model_usability": "10.00 / 10",
+    "kaggle_quickstart_notebook": "https://www.kaggle.com/code/shakilanowersamrat/kanban-1-planner-quickstart",
+    "kaggle_collection": "https://www.kaggle.com/work/collections/19710065",
+    "huggingface_space": "https://huggingface.co/spaces/Softsasi/Kanban-1-Planner-Demo",
+    "huggingface_space_direct": "https://softsasi-kanban-1-planner-demo.static.hf.space",
+    "huggingface_gguf_q8_0": "https://huggingface.co/Softsasi/Kanban-1-Planner-Q8_0-GGUF",
+    "huggingface_gguf_f16": "https://huggingface.co/Softsasi/Kanban-1-Planner-F16-GGUF",
+    "kaggle_gguf_merge_notebook": "https://www.kaggle.com/code/shakilanowersamrat/kanban-1-planner-q4-k-m-gguf-merge-push"
+  }
+}
